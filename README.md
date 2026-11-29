@@ -1,168 +1,145 @@
-# WeChat with Antigravity 🚀 (原生智能体微信网关)
-
-<p align="center">
-  <strong>将您的微信变成 AI Agent 智能体的“万能遥控器”！</strong>
-</p>
-
-本项目允许您直接使用个人微信与本地运行的 **AI Agent（如 Antigravity IDE, Claude Code 等）** 进行交互。支持文字、图片、文件、甚至是语音的多模态无缝对接！
-
-经过底层架构的深度重构，本项目抛弃了传统的轮询 Daemon 守护进程模式，转而采用与 Agent 深度集成的 **原生驱动引擎 (Native Agent Loop)**。它不只是一个聊天机器人，而是您挂在微信上的一名**全栈 AI 架构师**。
-
----
-
-## 🌟 核心亮点 (Highlights)
-
-| 特性 | 详细说明 |
-|---|---|
-| **扫码即用** | 无需部署复杂的服务器架构，无需繁琐注册。直接在电脑端扫码绑定，一分钟即可上路。所有数据流转全在本地机器，绝对的隐私安全。 |
-| **可视控制台** | 内置 IDE 侧边栏可视化控制面板，支持查看运行状态、一键启动/关闭守护进程、实时日志输出与便捷指令触发。 |
-| **消息不刷屏** | 只推送核心信息——任务进度、最终结果。智能体在阅读文件、排查 Bug、写代码等思考过程中产生的终端噪音会被底层全自动拦截。 |
-| **"对方正在输入中..."** | 当智能体在执行长达数分钟的复杂工程时，底层跨进程守护系统会维持微信头部的“输入中”动画，让您时刻感知它正在干活，告别漫长的等待焦虑。 |
-| **文件/多模态支持** | 支持语音秒转文字及音频多模态识别；发图片、报错截图、PDF文档给它分析；它生成的报告和代码也能直接回传到微信里。 |
-| **动态大脑转移** | 微信随心所欲穿梭于您的无数个代码宇宙！在任何一个正在开发的终端或窗口中启动监听，该工作区即刻接管微信控制权，微信瞬间变为对当前项目发号施令的遥控器。 |
-| **底层多开防死锁** | 内置物理级 Mutex 文件锁。在不同项目切换时，物理防止“多个窗口大脑”同时抢夺微信消息导致的精神分裂。 |
+<div align="center">
+  <img src="assets/logo.svg" width="72" height="72" alt="WeChat Agent Logo" />
+  <h1>WeChat Agent for Antigravity 2.0</h1>
+  <p><strong>Antigravity 2.0 原生微信远程连接插件（Sidecar 架构）</strong></p>
+  <p>面板扫码绑定 · 连续多轮对话 · 动态模型与思考等级切换 · 多模态文件收发 · 零 Token 快捷指令</p>
+  <p>v3.0.0 | MIT License | Antigravity 2.0+ | Node.js &gt;= 20 | Windows</p>
+  <p><strong>简体中文</strong> | <a href="README_en.md">English</a></p>
+</div>
 
 ---
 
-## 🛠️ 微信端便捷指令集 (Convenient Commands)
+## 简介
 
-在微信对话中，您可以发送以下内置的斜杠指令（Slash Commands）直接控制和查看您的电脑系统：
+本项目将个人微信直接接入本地运行的 **Antigravity 2.0** 客户端，使手机微信成为操控本地 AI Agent 的全双工远程终端。
 
-* **`/status`**：查看系统健康状态。实时输出当前系统的 CPU 负载、内存使用量/总量/百分比、各磁盘分区容量（已用/空闲/百分比）以及系统已开机时间。
-* **`/lock`**：锁定电脑工作站。通过调用 Windows API 立即锁定屏幕，保护电脑隐私安全。
-* **`/sleep`**：使电脑进入睡眠模式。挂起当前系统进入低功耗休眠，当您重新唤醒电脑时，智能体将恢复工作。
-* **`/screenshot`**：获取实时桌面高清截图。支持高 DPI 自适应缩放，截取当前主屏幕的完整画面并自动发送给您。
-* **`/awake`**：防休眠挂机模式开关。如果当前未运行防休眠，发送后将立即开启（保持系统清醒以接收微信消息）；如果正在运行，发送后将自动关闭。
-* **`/reset`**：重置智能体记忆。清空当前的任务流与对话上下文，让智能体大脑重归零点，开始处理全新任务。
+`v3.0.0` 已从旧版 `.vsix` 扩展重构为 **Antigravity 2.0 原生插件（Plugin + Sidecar + Skill + Rule）**：无需额外部署公网服务器或安装旧版扩展，在客户端内打开 **WeChat Agent** 辅助面板扫码即可使用。所有微信凭证与对话数据均保存在本机。
 
 ---
 
-## 🛠️ 前置要求
+## 主要功能
 
-1. 本地安装 Node.js (v18+) 和 npm
-2. 本地正在运行支持命令执行的 Agent（如 Antigravity IDE, Claude Code 等）
+- **原生 Sidecar 可视化面板**：内置辅助面板（Aux Pane）Web UI 控制台，支持微信二维码展示与过期自动刷新、监听启停、绑定会话一键跳转主窗口及实时运行动态查看。
+- **连续多轮会话接力**：微信消息自动派发并续接至同一个 Antigravity 会话，保持完整上下文记忆；也可随时在面板点击「重置对话」或发送 `/reset` 开启全新会话。
+- **动态模型与思考等级切换（含实时额度）**：直连本机 Antigravity Language Server 拉取当前可用模型目录与剩余配额百分比，支持按「模型家族 + 思考等级（`Low` / `Medium` / `High` / `XHigh`）」在面板下拉框或微信 `/model` 指令实时切换，可选切换模型时自动新建会话。
+- **多模态收发与输入状态守护**：
+  - 支持接收微信文本、图片、文件及微信语音识别文本，自动落盘并交由 Agent 分析；
+  - 任务执行期间自动维持微信顶部「对方正在输入中…」提示（含会话完成自动收尾与 10 分钟超时保护）；
+  - 通过内置 `wechat-reply` 技能与全局回复规则，仅将精简结果或生成的图片/文件回传微信（长文本按 1,800 字自动分段），屏蔽中间工具调用噪音。
+- **零 Token 本地快捷指令**：内置 `/status`、`/screenshot`、`/awake`、`/lock`、`/sleep` 等斜杠指令，由本地 Sidecar 直接执行，秒级返回且不消耗模型配额。
+- **单实例防冲突与日志脱敏**：内置基于 PID 存活校验的 `listener.lock` 互斥锁防止重复监听；本地滚动日志（保留最近 30 天）自动脱敏 `Bearer` 令牌与密钥字段。
 
 ---
 
-## 🚀 详细使用指南
+## 安装与卸载
 
-### 第一步：初始化与微信登录
+> **前置要求**：Windows 10 / 11，已安装并启动过 **Antigravity 2.0+**，本机已安装 **Node.js >= 20**（含 `npm`）。
 
-在项目根目录下安装所需的依赖，然后运行登录脚本：
+### 方式一：发给 Antigravity 自动安装（推荐）
 
-```bash
+将下面这段话直接发给 Antigravity：
+
+> 请帮我安装微信连接插件：https://github.com/lovexiaoo-debug/wechatclawbot_agy 。克隆仓库到本地临时目录后运行 `scripts/install-plugin.ps1` 完成编译和插件部署，完成后核对插件安装状态并告知我如何在侧边栏打开 WeChat Agent。
+
+### 方式二：PowerShell 命令行安装
+
+克隆本仓库后运行一键安装脚本（脚本会自动检查并安装编译依赖、编译 TypeScript、部署至 `%USERPROFILE%\.gemini\config\plugins\wechat-antigravity` 并热重启运行中的 Sidecar）：
+
+```powershell
+git clone https://github.com/lovexiaoo-debug/wechatclawbot_agy.git
+cd wechatclawbot_agy
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-plugin.ps1
+```
+
+也可在仓库根目录通过 `npm` 脚本执行：
+
+```powershell
 npm install
-npm run setup
+npm run install:plugin
 ```
 
-运行后，终端中会渲染出一个登录二维码。请使用您的**个人微信**进行扫码。
-扫码成功并成功登录后，相关的状态和会话登录凭证（Credentials）将被加密保存在您本地的 `~/.wechat-antigravity` 目录中。
+### 更新与卸载
+
+- **更新插件**：在仓库目录执行 `git pull`，随后重新运行 `npm run install:plugin`，原有微信登录态与配置会自动保留。
+- **卸载插件（保留微信登录态与配置）**：
+  ```powershell
+  powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\uninstall-plugin.ps1 -KeepData
+  ```
+- **彻底卸载（含清除 `~/.wechat-antigravity` 本地凭证与状态）**：
+  ```powershell
+  npm run uninstall:plugin
+  ```
 
 ---
 
-### 第二步：安装并启动服务
+## 快速上手
 
-我们提供了三种启动和接管方式：
+1. **打开控制台**：安装完成后（首次安装如未出现面板可重启一次 Antigravity），在客户端辅助面板打开 **WeChat Agent**。
+2. **扫码绑定**：使用手机微信扫描面板中的二维码完成授权，状态变为「监听运行中」即表示就绪。
+3. **配置偏好**：
+   - **默认模型 / 思考等级**：在下拉框选择模型家族与思考等级（点击「刷新模型」可同步最新模型列表与剩余额度）；
+   - **打开客户端自动监听**：默认开启，启动 Antigravity 后自动恢复监听；
+   - **收到消息发送回执**：默认开启，收到微信消息或语音时立即回复确认提示；
+   - **切换模型自动新建会话**：默认开启，更改默认模型后下一条微信消息自动按新模型创建新对话。
+4. **远程对话**：直接在微信发送任务指令、报错截图或文档，Agent 完成后会将结论或结果文件回传至微信；点击面板上的「在主窗口打开」可随时在电脑端查看完整推理过程。
 
-#### 方式 A：通过 Antigravity IDE 插件自动管理 (强烈推荐)
+---
 
-通过安装本地 IDE 插件，您可以直接在 IDE 侧边栏中可视化地开启/关闭微信桥接，并享受完全自动化的后台消息接收与智能体唤醒。
+## 微信快捷指令速查
 
-1. **安装插件**：
-   * **方法一：通过 VSIX 离线包安装 (强烈推荐，最简单)**：
-     * 前往 GitHub Releases 页面下载最新的 `wechat-antigravity-bridge-2.2.0.vsix` 文件。
-     * 打开 Antigravity IDE，按 `Ctrl + Shift + P` 唤起命令面板，选择 **`Extensions: Install from VSIX...`** 并导入下载好的 vsix 文件；或者在终端中运行：
-       ```bash
-       antigravity --install-extension wechat-antigravity-bridge-2.2.0.vsix
-       ```
-   * **方法二：本地源码手动安装 (适合开发调试的用户)**：
-     * 在根目录编译插件代码：
-       ```bash
-       npm run build
-       ```
-     * 将整个项目文件夹复制或建立软链接到以下路径：
-       * **Windows**: `C:\Users\<您的用户名>\.antigravity-ide\extensions\bestxby.wechat-antigravity-bridge-2.2.0`
-       * **macOS / Linux**: `~/.antigravity-ide/extensions/bestxby.wechat-antigravity-bridge-2.2.0`
-     * 重启 Antigravity IDE，插件即会自动激活。
-3. **可视化配置与运行**：
-   * 启动 Antigravity IDE 后，点击左侧活动栏 (Activity Bar) 中的 **WeChat Agent** 微信小图标。
-   * 如果先前已登录，侧边栏会显示您的状态以及后台消息监听器守护进程（Daemon）状态。如果未登录，可直接在侧边栏中进行扫码绑定。
-   * 控制台界面采用全新自适应（Responsive）单页布局设计，支持自动缩放，无需任何滚动。
-   * 点击 **开启** 按钮开启守护进程，此时状态灯将变为绿色（Running）。
-   * 当您在微信端给智能体发送指令时，插件会全自动捕获消息并唤醒 IDE 侧边栏的 Antigravity 智能体面板开始处理，处理完成后自动回传，无需手动执行任何命令！
+在微信聊天框发送以下 `/` 开头的指令，由插件本地直接响应（不消耗大模型额度）：
 
-#### 方式 B：纯终端命令行启动
+| 指令 | 功能说明 |
+| :--- | :--- |
+| `/help` | 查看所有可用快捷指令、当前绑定的会话 ID 与生效模型 |
+| `/model` | 列出当前所有可选模型、思考等级及剩余配额百分比 |
+| `/model <序号\|关键词>` | 切换默认模型与思考等级（如 `/model 5`、`/model carbon high`、`/model neon xhigh`、`/model opus high`） |
+| `/reset` | 清空当前连续会话绑定，下一条微信消息将新建独立对话 |
+| `/status` | 查看电脑实时 CPU 负载、内存占用、各磁盘分区容量与系统已运行时间 |
+| `/screenshot` | 截取电脑主屏幕高清画面（支持高 DPI 缩放）并发送图片到微信 |
+| `/awake` | 切换 Windows 防休眠挂机模式（息屏不断网，保障全天候在线响应） |
+| `/lock` | 立即锁定电脑屏幕 |
+| `/sleep` | 使电脑进入系统睡眠状态 |
 
-您可以在需要被智能体接管的任意工作区目录下，直接执行以下命令开启监听：
+---
 
-```bash
-# 请确保此时的环境是在目标代码仓库下，且传入本项目所在的绝对路径运行
-node /path/to/wechat-with-antigravity/dist/agent-loop/wait-message.js
+## 目录结构与数据路径
+
+### 仓库结构
+
+```text
+wechatclawbot_agy/
+├── plugin.json                      # Antigravity 2.0 插件清单
+├── package.json                     # 构建与安装脚本配置
+├── assets/logo.svg                  # 插件图标
+├── rules/AGENTS.md                  # 微信远程消息自动回传规则
+├── skills/wechat-reply/SKILL.md     # Agent 结果与附件回传技能说明
+├── sidecars/wechat-bridge/          # 原生 Sidecar 声明与启动入口
+│   ├── sidecar.json
+│   └── main.mjs
+├── scripts/                         # 安装/卸载、微信回传及系统控制脚本
+│   ├── install-plugin.ps1
+│   ├── uninstall-plugin.ps1
+│   ├── wechat-reply.mjs
+│   ├── status.ps1
+│   ├── screenshot.ps1
+│   ├── keep-awake.ps1 / toggle-awake.ps1
+│   └── lock.ps1 / sleep.ps1
+└── src/
+    ├── sidecar/                     # Sidecar 桥接服务、LS 会话/模型客户端、Web UI 与快捷指令
+    └── wechat/                      # 微信 iLink 登录、长轮询监听、AES-ECB 加解密与媒体收发
 ```
----
 
-## 🔄 动态多工作区路由 (Active Workspace Routing)
+### 本机运行路径
 
-当您在 IDE 中同时打开多个项目（工作区）时，它们会通过底层的路由机制进行消息分发与切换：
-* **核心机制**：系统在 `~/.wechat-antigravity/workspaces.json` 中记录当前所有打开的 IDE 工作区，并在 `active_workspace.txt` 中记录当前被激活的消息接收工作区。
-* **焦点感知**：当您的鼠标点击或切换到某个 IDE 窗口时，插件会自动将当前激活的窗口路径写入到 `active_workspace.txt`。
-* **可视化看板**：WeChat 侧边栏控制台内置了“🖥️ 活跃工作区”看板，实时渲染出所有打开的代码仓，并为当前接收消息的活跃窗口打上绿色的 “接收中 / RECEIVING” 呼吸徽章。
-* **手动点击切换**：除了聚焦自动切换，您还可以直接在侧边栏的列表中点击任意一个工作区，立刻手动将消息接收大脑路由转移到对应的窗口。
-* **消息路由**：微信消息监听器收到新指令后，会优先读取该活跃窗口配置，并自动在其对应的工作区路径中写入任务并唤醒智能体。
+| 路径 | 用途 |
+| :--- | :--- |
+| `%USERPROFILE%\.gemini\config\plugins\wechat-antigravity\` | 插件安装运行目录 |
+| `%USERPROFILE%\.wechat-antigravity\` | 本地微信账号凭证、`sidecar_state.json`、`active_reply.json`、媒体缓存与运行日志（可由环境变量 `WCC_DATA_DIR` 自定义） |
 
 ---
 
-## 🔒 远程微信二次确认流程 (Remote Confirmation Loop)
+## 致谢与开源协议
 
-为了在远程托管（例如电脑放在家，您出门在外用手机控制）时保证本地系统的安全性，项目内置了**微信端双向确认机制**：
-
-1. **触发安全操作**：当智能体需要执行特权或高风险操作（例如读写敏感文件、发起网络请求、打开浏览器等）时，本地程序会启动 `wait-approval.js`。
-2. **推送确认请求**：智能体会将本次操作的详细内容（例如“准备打开 Gemini 网页”）推送至您的微信。
-3. **挂起等待**：本地进程进入挂起阻塞状态，并在微信维持“对方正在输入中”状态，等待您的指令。
-4. **微信答复**：
-   * 回复 **`y`** 或 **`yes`**：本地收到确认许可，继续执行高风险操作。
-   * 回复 **`n`** 或 **`no`**：本地拒绝授权，中断并安全退出当前特权操作。
-
-通过这种“微信即时授权锁”，您能够绝对掌控智能体在您电脑上的行为。
-
----
-
-## ⚙️ 进阶：如何配置无弹窗完全后台运行 (Bypass Screen Dialogs)
-
-默认情况下，IDE 的沙箱安全策略会对所有敏感动作（如读写文件、启动浏览器等）在**电脑屏幕上弹出确认框**。如果您不在电脑旁，这些弹窗会导致流程卡死。
-
-为了实现真正的 **100% 离线远程托管**，您可以为该项目配置白名单免密权限：
-
-### 配置步骤：
-
-1. 寻找或创建您 IDE 的项目授权配置文件：
-   * **Windows 路径**: `C:\Users\<您的用户名>\.gemini\config\projects\wechat-with-antigravity.json`
-   * **macOS/Linux 路径**: `~/.gemini/config/projects/wechat-with-antigravity.json`
-2. 将以下 JSON 写入该文件中：
-   ```json
-   {
-     "fileAccessPolicy": "AGENT_SETTING_POLICY_ALLOW",
-     "internetPolicy": "AGENT_SETTING_POLICY_ALLOW"
-   }
-   ```
-3. **效果说明**：
-   配置完成后，IDE 将直接信任该项目目录。当智能体通过浏览器子 Agent（Browser Subagent）在后台执行网页 analysis 或操作（如自动登录、获取网页 DOM、截图）时，**将不再有任何屏幕确认弹窗拦截**，配合微信二次确认，即可完美实现全后台静默托管运行。
-
----
-
-## 🌙 防休眠挂机 (Awake Mode)
-
-为了实现 24 小时全天候的消息响应，底层集成了一个调用 Windows API 的原生防休眠脚本。只要您在终端中运行以下命令，您的电脑屏幕可以息屏，但系统绝不会进入深度休眠切断网络。
-```bash
-npm run awake
-```
-您也可以通过微信直接发送 **`/awake`** 控制该模式的启闭。
-
----
-
-## 🧹 记忆重置大法 (/reset)
-
-随着长周期的对话，大模型的记忆上下文会越堆越多。当您希望智能体立刻跳出当前的开发思维，重开一张白纸去做一个全新的任务时，只需在微信中发送指令：
-👉 **“/reset”** 或 **“忘掉之前的任务，重新开始一个全新的任务”**
-
-收到指令后，智能体会主动拦截并清空当前的任务流，让大脑重归零点状态！
+- 本项目基于 [bestxby/wechat-with-antigravity](https://github.com/bestxby/wechat-with-antigravity) 重构并适配 Antigravity 2.0 原生 Sidecar 插件架构，感谢原作者的基础工作。
+- 遵循 [MIT License](LICENSE) 开源协议。

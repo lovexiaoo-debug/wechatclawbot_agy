@@ -1,80 +1,36 @@
 {
-  "name": "wechat-antigravity-bridge",
-  "displayName": "WeChat with Antigravity",
-  "publisher": "bestxby",
-  "version": "2.2.1",
-  "description": "💬 将个人微信连接至“反重力智能体”的强大桥梁，将微信化身为 IDE 的全双工根终端！🚀 A powerful bridge connecting personal WeChat to Antigravity Agent, transforming WeChat into a full-duplex root terminal for your IDE.",
-  "icon": "resources/logo.png",
-  "engines": {
-    "vscode": "^1.80.0"
-  },
-  "main": "./dist/extension.js",
-  "activationEvents": [
-    "onStartupFinished"
-  ],
-  "contributes": {
-    "viewsContainers": {
-      "activitybar": [
-        {
-          "id": "wechat-antigravity",
-          "title": "WeChat Agent",
-          "icon": "resources/icon.svg"
-        }
-      ]
-    },
-    "views": {
-      "wechat-antigravity": [
-        {
-          "type": "webview",
-          "id": "wechat-antigravity.sidebar",
-          "name": "Connection Status",
-          "icon": "resources/icon.svg"
-        }
-      ]
-    },
-    "commands": [
-      {
-        "command": "wechat-antigravity.startDaemon",
-        "title": "WeChat: Start Daemon"
-      }
-    ]
-  },
+  "name": "wechat-antigravity",
+  "displayName": "WeChat Agent",
+  "version": "3.0.0",
+  "description": "Connect personal WeChat to Antigravity 2.0 via native Sidecar plugin: continuous multi-turn chat, dynamic model & thinking level switching, Web UI QR login, system slash commands, and multimodal file/image exchange.",
   "type": "module",
   "scripts": {
     "build": "tsc",
-    "postinstall": "npm run build",
-    "start": "node dist/main.js",
-    "run": "node dist/main.js start",
     "dev": "tsc --watch",
-    "test": "node --test dist/tests/*.test.js",
-    "setup": "node dist/main.js setup",
-    "wait": "node dist/agent-loop/wait-message.js",
-    "reply": "node dist/agent-loop/send-message.js",
-    "awake": "powershell -ExecutionPolicy Bypass -File scripts/keep-awake.ps1"
+    "install:plugin": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-plugin.ps1",
+    "uninstall:plugin": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/uninstall-plugin.ps1"
   },
   "dependencies": {
-    "qrcode": "^1.5.4",
-    "qrcode-terminal": "^0.12.0"
+    "qrcode": "^1.5.4"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "@types/qrcode": "^1.5.6",
-    "@types/qrcode-terminal": "^0.12.0",
-    "@types/vscode": "^1.80.0",
     "typescript": "^5.7.0"
   },
   "keywords": [
     "wechat",
     "antigravity",
+    "antigravity-plugin",
+    "sidecar",
     "ai-agent",
-    "ide-plugin",
-    "automation",
-    "bot"
+    "remote-control"
   ],
-  "author": "bestxby",
+  "author": "lovexiaoo-debug (based on bestxby/wechat-with-antigravity)",
   "license": "MIT",
+  "homepage": "https://github.com/lovexiaoo-debug/wechatclawbot_agy",
   "repository": {
     "type": "git",
-    "url": "https://github.com/bestxby/wechat-with-antigravity.git"
+    "url": "https://github.com/lovexiaoo-debug/wechatclawbot_agy.git"
   }
 }

@@ -2,15 +2,13 @@ node_modules/
 dist/
 *.log
 .env
+
+# Local runtime credentials & state
+.wechat-antigravity/
+.wechat-agent/
 .wechat-claude-code/
 .claude/
 CLAUDE.md
 
-# Agent runtime state isolation box
-.wechat-agent/
-
-# Internal agent thought processes & specs
-docs/superpowers/
-
-# Pre-compiled extension packages
+# Legacy extension packages
 *.vsix

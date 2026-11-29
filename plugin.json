@@ -1,0 +1,21 @@
+{
+  "name": "wechat-antigravity",
+  "displayName": "WeChat Agent",
+  "version": "3.0.0",
+  "description": "Connect personal WeChat to Antigravity 2.0 via native Sidecar plugin with QR login, continuous multi-turn chat, model/thinking switching, and remote commands.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Check WeChat Agent connection status",
+    "Reset the continuous WeChat conversation session",
+    "Explain available WeChat slash commands"
+  ],
+  "author": {
+    "name": "lovexiaoo-debug",
+    "url": "https://github.com/lovexiaoo-debug"
+  },
+  "homepage": "https://github.com/lovexiaoo-debug/wechatclawbot_agy",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lovexiaoo-debug/wechatclawbot_agy"
+  }
+}
